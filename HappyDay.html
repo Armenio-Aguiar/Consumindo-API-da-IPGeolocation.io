@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Document</title>
+    <style>
+        .box{
+            position: relative;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+        ul{
+           width: 80%;
+           display: flex;
+           justify-content: space-around;
+           align-content: center;
+        }
+        li{
+         list-style: none;
+         padding:10px;
+         font-weight: bold;
+         text-transform: uppercase;
+         color: #777;
+         border-radius: 10px;
+         font-family:Arial, Helvetica, sans-serif; 
+         border: 1px solid #777;
+        }
+        .boxTime{
+            display: flex;
+            width: 80%;
+            justify-content: space-around;
+            align-items: center;
+          
+        }
+        .Time{
+            width: 200px;
+            height: 200px;
+            box-shadow: 1px 2px 7px #000;
+            margin: 10px;
+            border-radius: 10px;
+        }
+        .Time p{
+            padding: 0;
+            margin:40px 0;
+            font-size: 100px;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <ul>
+            <li>Segunda-Feira</li>
+            <li>Terça-Feira</li>
+            <li>Quarta-Feira</li>
+            <li>Quinta-Feira</li>
+            <li>Sexta-Feira</li>
+            <li>Sabado</li>
+            <li>Domingo</li>
+        </ul>
+    </div>
+    <div class="boxTime">
+        <div class="Time hora"><p id="horas"></p></div>
+        <div class="Time min"><p id="min"></p></div>
+        <div class="Time seg"><p id="seg"></p></div>
+    </div>
+    <script>
+        let elemento=document.querySelectorAll('li')
+       function actualizahora(){
+        const apikey='256e9c2154134a4691bae1a69f8c36fc';
+        const url = `https://api.ipgeolocation.io/timezone?apiKey=${apikey}&tz=Africa/Maputo`;
+        fetch(url)
+        .then(Response=>Response.json())
+        .then(data=>{
+            const hora = data.date_time;
+            const HoraFatiada=hora.split(" ")
+             let Dados= new Date(HoraFatiada)  
+             let dia=Dados.getDay()
+               switch(dia){
+            case 1:
+                elemento[0]=dia
+                fundo(elemento[0])
+                break;
+            case 2:
+                elemento[1]=dia
+                fundo(elemento[1])
+                break;
+            case 3:
+                elemento[2]=dia
+                fundo(elemento[2])
+                break;
+            case 4:
+                elemento[3]=dia
+                fundo(elemento[3])
+                break;
+            case 5:
+                elemento[4]=dia
+                fundo(elemento[4])
+                break;
+            case 6:
+                elemento[5]=dia
+                fundo(elemento[5])
+                break
+            case 7:
+                elemento[6]=dia
+                fundo(elemento[7])
+                break;
+        }
+            document.querySelector('#horas').textContent=Dados.getHours().toString().padStart(2,'0');
+            document.querySelector('#min').textContent=Dados.getMinutes().toString().padStart(2,'0') 
+            document.querySelector('#seg').textContent=Dados.getSeconds().toString().padStart(2,'0')    
+        })
+        .catch(Error=>{
+            Swal.fire({
+                title:Error,
+                text: 'Sem conexão com a internet ): por favor liga a internet!',
+                icon:'error'
+            })
+        })
+       }
+        
+        function evento(el){
+            setInterval(()=>{
+                el.style.transform='scale(1.1)'
+                el.style.transition='0.5s'
+            },1000)
+            setInterval(()=>{
+                el.style.transform='scale(1.0)'
+                el.style.transition='0.5s'
+            },2000)
+        }
+        function fundo(param){
+            param.style.color='#fff'
+            param.style.background='red'
+            param.style.border='none'
+           evento(param)
+        }
+       setInterval(()=>{
+           actualizahora()
+       },1000)
+       
+      
+        //ojectivo 
+
+        //deve fazer uma integracao com funcao Date() nativa e depois de activar net actualiza a data via API
+        /*
+        - integrar com api que ajusta as hora e data
+        - integrar com um IA que gera mensagens diarias  ate pode deixar o usuario definir tipos de mensagens ou metas de crescimento ou inspiracao
+        - interar com capacitor mobile app
+        */
+    </script>
+</body>
+</html>
